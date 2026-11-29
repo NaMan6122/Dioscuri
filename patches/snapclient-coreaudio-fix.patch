@@ -1,0 +1,81 @@
+diff --git a/client/player/coreaudio_player.cpp b/client/player/coreaudio_player.cpp
+index a2055de..b7e36c5 100644
+--- a/client/player/coreaudio_player.cpp
++++ b/client/player/coreaudio_player.cpp
+@@ -25,6 +25,9 @@
+ // 3rd party headers
+ #include <CoreAudio/CoreAudio.h>
+ 
++// standard headers
++#include <stdexcept>
++
+ namespace player
+ {
+ 
+@@ -173,7 +176,7 @@ void CoreAudioPlayer::initAudioQueue()
+     AudioStreamBasicDescription format;
+     format.mSampleRate = sampleFormat.rate();
+     format.mFormatID = kAudioFormatLinearPCM;
+-    format.mFormatFlags = kLinearPCMFormatFlagIsSignedInteger; // | kAudioFormatFlagIsPacked;
++    format.mFormatFlags = kLinearPCMFormatFlagIsSignedInteger | kLinearPCMFormatFlagIsPacked;
+     format.mBitsPerChannel = sampleFormat.bits();
+     format.mChannelsPerFrame = sampleFormat.channels();
+     format.mBytesPerFrame = sampleFormat.frameSize();
+@@ -181,9 +184,16 @@ void CoreAudioPlayer::initAudioQueue()
+     format.mBytesPerPacket = format.mBytesPerFrame * format.mFramesPerPacket;
+     format.mReserved = 0;
+ 
+-    AudioQueueRef queue;
+-    AudioQueueNewOutput(&format, callback, this, CFRunLoopGetCurrent(), kCFRunLoopCommonModes, 0, &queue);
+-    AudioQueueCreateTimeline(queue, &timeLine_);
++    AudioQueueRef queue = nullptr;
++    OSStatus status = AudioQueueNewOutput(&format, callback, this, CFRunLoopGetCurrent(), kCFRunLoopCommonModes, 0, &queue);
++    if ((status != noErr) || (queue == nullptr))
++        throw std::runtime_error("AudioQueueNewOutput failed");
++    status = AudioQueueCreateTimeline(queue, &timeLine_);
++    if (status != noErr)
++    {
++        AudioQueueDispose(queue, true);
++        throw std::runtime_error("AudioQueueCreateTimeline failed");
++    }
+ 
+     // Apple recommends this as buffer size:
+     // https://developer.apple.com/library/content/documentation/MusicAudio/Conceptual/CoreAudioOverview/CoreAudioEssentials/CoreAudioEssentials.html
+@@ -197,17 +207,33 @@ void CoreAudioPlayer::initAudioQueue()
+     buff_size_ = frames_ * sampleFormat.frameSize();
+     LOG(INFO, LOG_TAG) << "frames: " << frames_ << ", ms: " << ms_ << ", buffer size: " << buff_size_ << "\n";
+ 
++    // Without this, a fresh player can see an uninitialized tick count on its
++    // first callback, decide that no chunk has arrived for 5 seconds, and
++    // dispose the AudioQueue while initAudioQueue is still filling buffers.
++    lastChunkTick = chronos::getTickCount();
++
+     AudioQueueBufferRef buffers[NUM_BUFFERS];
+     for (int i = 0; i < NUM_BUFFERS; i++)
+     {
+-        AudioQueueAllocateBuffer(queue, buff_size_, &buffers[i]);
++        status = AudioQueueAllocateBuffer(queue, buff_size_, &buffers[i]);
++        if (status != noErr)
++        {
++            AudioQueueDispose(queue, true);
++            throw std::runtime_error("AudioQueueAllocateBuffer failed");
++        }
+         buffers[i]->mAudioDataByteSize = buff_size_;
+-        callback(this, queue, buffers[i]);
+     }
+ 
++    for (int i = 0; i < NUM_BUFFERS; i++)
++        callback(this, queue, buffers[i]);
++
+     LOG(DEBUG, LOG_TAG) << "CoreAudioPlayer::worker\n";
+-    AudioQueueCreateTimeline(queue, &timeLine_);
+-    AudioQueueStart(queue, NULL);
++    status = AudioQueueStart(queue, NULL);
++    if (status != noErr)
++    {
++        AudioQueueDispose(queue, true);
++        throw std::runtime_error("AudioQueueStart failed");
++    }
+     CFRunLoopRun();
+ }
+ 

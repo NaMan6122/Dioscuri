@@ -1,0 +1,6 @@
+.build/
+.venv-tap/
+dist/spotify-stereo-client/
+__pycache__/
+*.pyc
+.DS_Store
