@@ -443,15 +443,10 @@ Ask if you want to explore it later; don't start there.
 ├── dist/
 │   └── dioscuri-client.zip
 ├── CLIENT-README.txt         # quick start for extra Macs
-├── SOCIAL.md                 # launch copy for X/Twitter
 ├── CONTRIBUTORS.md
 ├── LICENSE
 └── README.md
 ```
-
-## 📣 Share
-
-Launch copy, alt text, and media suggestions live in [SOCIAL.md](SOCIAL.md).
 
 ## 🤝 Contributing
 
