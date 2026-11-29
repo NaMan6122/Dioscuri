@@ -431,7 +431,8 @@ Ask if you want to explore it later; don't start there.
 ├── build-snapclient.sh       # builds the patched macOS client
 ├── Makefile                  # server/client/bundle shortcuts
 ├── assets/
-│   └── header.svg            # product header
+│   ├── header.svg            # README product header
+│   └── header.png            # social/export version
 ├── patches/
 │   └── snapclient-coreaudio-fix.patch
 ├── status.sh                 # health check
