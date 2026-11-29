@@ -23,7 +23,7 @@ client:
 bundle:
 	@mkdir -p dist/dioscuri-client/patches
 	@cp -p setup.sh build-snapclient.sh status.sh uninstall.sh spotify-tap.py \
-		README.md LICENSE CONTRIBUTORS.md Makefile CLIENT-README.txt dist/dioscuri-client/
+		README.md LICENSE CONTRIBUTORS.md Makefile CLIENT-README.txt SOCIAL.md dist/dioscuri-client/
 	@cp -p patches/snapclient-coreaudio-fix.patch dist/dioscuri-client/patches/
 	@rm -rf dist/dioscuri-client/assets
 	@cp -R assets dist/dioscuri-client/assets
