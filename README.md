@@ -167,6 +167,17 @@ You can adjust each Mac's volume and latency independently in the web panel.
 If you later want separate zones (e.g. kitchen vs. living room), that needs
 multiple streams or servers; the current setup is one big group.
 
+### Handy make targets
+
+```bash
+make server              # set up this Mac as the server
+make client              # set up this Mac as a client
+make client SERVER=...   # client pointing at a specific server
+make bundle              # rebuild dist/spotify-stereo-client.zip
+make status              # health check
+make uninstall           # stop and remove the LaunchAgents
+```
+
 ## 🎛️ Control panel
 
 Open:
@@ -404,6 +415,7 @@ Ask if you want to explore it later; don't start there.
 ├── setup.sh                  # server/client installer
 ├── spotify-tap.py            # Core Audio tap → PCM stream
 ├── build-snapclient.sh       # builds the patched macOS client
+├── Makefile                  # server/client/bundle shortcuts
 ├── patches/
 │   └── snapclient-coreaudio-fix.patch
 ├── status.sh                 # health check
