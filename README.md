@@ -111,7 +111,7 @@ Spotify Premium is **not** required.
 On the server Mac:
 
 ```bash
-git clone https://github.com/NaMan6122/dioscuri.git
+git clone https://github.com/NaMan6122/Dioscuri.git
 cd dioscuri
 ```
 

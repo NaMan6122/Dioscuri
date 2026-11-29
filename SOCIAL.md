@@ -13,7 +13,7 @@ Official Spotify → Core Audio tap → Snapcast → every Mac in sync.
 No BlackHole. No virtual driver. Works with Free.
 
 Open source:
-github.com/NaMan6122/dioscuri
+github.com/NaMan6122/Dioscuri
 ```
 
 **Attach:** `assets/header.png`
@@ -34,7 +34,7 @@ official app → Core Audio tap → Snapcast.
 
 No BlackHole. No virtual driver. Works with Free.
 
-github.com/NaMan6122/dioscuri
+github.com/NaMan6122/Dioscuri
 ```
 
 ## Optional first reply
@@ -44,7 +44,7 @@ github.com/NaMan6122/dioscuri
 ```text
 How it works: Spotify plays on one Mac. A Core Audio process tap grabs only Spotify, muted locally. Snapcast clocks every Mac. ~1.5 Mbps/client, ~400 ms buffer, 2–5+ Macs. GPL-3.0.
 
-github.com/NaMan6122/dioscuri
+github.com/NaMan6122/Dioscuri
 ```
 
 ## Media ideas
