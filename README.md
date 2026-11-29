@@ -1,10 +1,8 @@
 <div align="center">
 
-# 🎧 Spotify Stereo
+<img src="assets/header.svg" alt="Spotify Stereo — two Macs, one queue, perfectly in sync" width="100%" />
 
-**All your Macs. One Spotify queue. Perfectly in sync.**
-
-A Roon-style grouped Spotify zone for macOS, built on Core Audio taps and Snapcast.
+<br />
 
 [![Platform](https://img.shields.io/badge/platform-macOS%2014.2%2B-black?logo=apple&logoColor=white)](#requirements)
 [![Spotify](https://img.shields.io/badge/Spotify-Free%20%2F%20Premium-1DB954?logo=spotify&logoColor=white)](#why-this-exists)
@@ -416,6 +414,8 @@ Ask if you want to explore it later; don't start there.
 ├── spotify-tap.py            # Core Audio tap → PCM stream
 ├── build-snapclient.sh       # builds the patched macOS client
 ├── Makefile                  # server/client/bundle shortcuts
+├── assets/
+│   └── header.svg            # product header
 ├── patches/
 │   └── snapclient-coreaudio-fix.patch
 ├── status.sh                 # health check

@@ -25,6 +25,8 @@ bundle:
 	@cp -p setup.sh build-snapclient.sh status.sh uninstall.sh spotify-tap.py \
 		README.md LICENSE CONTRIBUTORS.md Makefile dist/spotify-stereo-client/
 	@cp -p patches/snapclient-coreaudio-fix.patch dist/spotify-stereo-client/patches/
+	@rm -rf dist/spotify-stereo-client/assets
+	@cp -R assets dist/spotify-stereo-client/assets
 	@chmod +x dist/spotify-stereo-client/setup.sh \
 		dist/spotify-stereo-client/build-snapclient.sh \
 		dist/spotify-stereo-client/status.sh \

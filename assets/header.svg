@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
+  <title id="title">Spotify Stereo</title>
+  <desc id="desc">Two MacBooks playing one Spotify queue in sync, powered by Core Audio taps and Snapcast.</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#06100b"/>
+      <stop offset="0.55" stop-color="#0a1b13"/>
+      <stop offset="1" stop-color="#0d2a1b"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#1db954" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#1db954" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#7ef0a7" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#7ef0a7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="iconSurface" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#38e879"/>
+      <stop offset=".48" stop-color="#18b958"/>
+      <stop offset="1" stop-color="#087238"/>
+    </linearGradient>
+    <linearGradient id="iconInner" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b2418"/>
+      <stop offset="1" stop-color="#06110b"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#123c27"/>
+      <stop offset="1" stop-color="#07170f"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d7e4dc"/>
+      <stop offset="1" stop-color="#8fa59a"/>
+    </linearGradient>
+    <linearGradient id="wordmark" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#d9efe1"/>
+    </linearGradient>
+    <linearGradient id="greenWord" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#1ed760"/>
+      <stop offset="1" stop-color="#7ef0a7"/>
+    </linearGradient>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#ffffff" opacity=".05"/>
+    </pattern>
+    <filter id="iconShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#000000" flood-opacity=".45"/>
+    </filter>
+    <filter id="softGlow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+    <filter id="innerSoft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="10" result="blur"/>
+      <feOffset dy="6" result="off"/>
+      <feComposite in="SourceAlpha" in2="off" operator="out" result="cut"/>
+      <feFlood flood-color="#000000" flood-opacity=".55"/>
+      <feComposite in2="cut" operator="in"/>
+      <feComposite in2="SourceGraphic" operator="over"/>
+    </filter>
+    <clipPath id="iconClip">
+      <rect x="80" y="70" width="220" height="220" rx="52"/>
+    </clipPath>
+  </defs>
+
+  <!-- background -->
+  <rect width="1200" height="360" rx="28" fill="url(#bg)"/>
+  <rect width="1200" height="360" rx="28" fill="url(#dots)"/>
+  <ellipse cx="180" cy="180" rx="310" ry="230" fill="url(#glowA)"/>
+  <ellipse cx="1050" cy="40" rx="280" ry="190" fill="url(#glowB)"/>
+  <rect x="1" y="1" width="1198" height="358" rx="27" fill="none" stroke="#1db954" stroke-opacity=".22"/>
+
+  <!-- product icon -->
+  <g filter="url(#iconShadow)">
+    <rect x="80" y="70" width="220" height="220" rx="52" fill="url(#iconSurface)"/>
+    <rect x="80" y="70" width="220" height="220" rx="52" fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="1.5"/>
+    <rect x="92" y="82" width="196" height="196" rx="43" fill="url(#iconInner)" filter="url(#innerSoft)"/>
+  </g>
+
+  <g clip-path="url(#iconClip)">
+    <!-- soft reflection -->
+    <path d="M80 70h220v96C245 142 170 120 80 156z" fill="#ffffff" opacity=".05"/>
+
+    <!-- sync waves -->
+    <g fill="none" stroke="#38e879" stroke-linecap="round" opacity=".7">
+      <path d="M170 214c15-18 15-42 0-60" stroke-width="3"/>
+      <path d="M157 226c24-27 24-59 0-86" stroke-width="2.5" opacity=".55"/>
+      <path d="M210 214c-15-18-15-42 0-60" stroke-width="3"/>
+      <path d="M223 226c-24-27-24-59 0-86" stroke-width="2.5" opacity=".55"/>
+    </g>
+
+    <!-- left MacBook -->
+    <g transform="translate(143 173) rotate(-9)">
+      <rect x="-39" y="-38" width="78" height="55" rx="6" fill="url(#screen)" stroke="#5bf094" stroke-opacity=".38" stroke-width="1.4"/>
+      <rect x="-33" y="-32" width="66" height="43" rx="3" fill="#03100a"/>
+      <g fill="#1ed760">
+        <rect x="-24" y="-17" width="4" height="16" rx="2" opacity=".85"/>
+        <rect x="-17" y="-24" width="4" height="30" rx="2"/>
+        <rect x="-10" y="-20" width="4" height="22" rx="2" opacity=".9"/>
+        <rect x="-3" y="-27" width="4" height="36" rx="2"/>
+        <rect x="4" y="-14" width="4" height="10" rx="2" opacity=".8"/>
+        <rect x="11" y="-23" width="4" height="28" rx="2"/>
+        <rect x="18" y="-18" width="4" height="18" rx="2" opacity=".85"/>
+      </g>
+      <circle cx="0" cy="-37" r="1.4" fill="#b8ffd2" opacity=".8"/>
+      <path d="M-47 17h94l8 9c1.5 1.7.2 4.3-2.1 4.3h-105.8c-2.3 0-3.6-2.6-2.1-4.3z" fill="url(#metal)"/>
+      <path d="M-14 22h28l2 3h-32z" fill="#5d7268" opacity=".8"/>
+    </g>
+
+    <!-- right MacBook -->
+    <g transform="translate(237 173) rotate(9)">
+      <rect x="-39" y="-38" width="78" height="55" rx="6" fill="url(#screen)" stroke="#5bf094" stroke-opacity=".38" stroke-width="1.4"/>
+      <rect x="-33" y="-32" width="66" height="43" rx="3" fill="#03100a"/>
+      <g fill="#1ed760">
+        <rect x="-24" y="-18" width="4" height="18" rx="2" opacity=".8"/>
+        <rect x="-17" y="-25" width="4" height="32" rx="2"/>
+        <rect x="-10" y="-19" width="4" height="20" rx="2" opacity=".9"/>
+        <rect x="-3" y="-28" width="4" height="38" rx="2"/>
+        <rect x="4" y="-15" width="4" height="12" rx="2" opacity=".8"/>
+        <rect x="11" y="-24" width="4" height="30" rx="2"/>
+        <rect x="18" y="-17" width="4" height="16" rx="2" opacity=".85"/>
+      </g>
+      <circle cx="0" cy="-37" r="1.4" fill="#b8ffd2" opacity=".8"/>
+      <path d="M-47 17h94l8 9c1.5 1.7.2 4.3-2.1 4.3h-105.8c-2.3 0-3.6-2.6-2.1-4.3z" fill="url(#metal)"/>
+      <path d="M-14 22h28l2 3h-32z" fill="#5d7268" opacity=".8"/>
+    </g>
+  </g>
+
+  <!-- wordmark -->
+  <g font-family="'SF Pro Display','Inter','Helvetica Neue',Arial,sans-serif">
+    <text x="366" y="150" font-size="72" font-weight="800" letter-spacing="5" fill="url(#wordmark)">SPOTIFY</text>
+    <text x="366" y="227" font-size="72" font-weight="800" letter-spacing="5" fill="url(#greenWord)">STEREO</text>
+    <text x="369" y="267" font-size="20" font-weight="400" letter-spacing=".4" fill="#a9c3b4">Two Macs. One queue. Perfectly in sync.</text>
+
+    <!-- pills -->
+    <g font-size="13" font-weight="600" letter-spacing=".3">
+      <g transform="translate(369 292)">
+        <rect width="104" height="30" rx="15" fill="#ffffff" fill-opacity=".07" stroke="#ffffff" stroke-opacity=".12"/>
+        <text x="52" y="20" text-anchor="middle" fill="#d9efe1">macOS 14.2+</text>
+      </g>
+      <g transform="translate(483 292)">
+        <rect width="108" height="30" rx="15" fill="#1db954" fill-opacity=".13" stroke="#1db954" stroke-opacity=".35"/>
+        <text x="54" y="20" text-anchor="middle" fill="#7ef0a7">Snapcast</text>
+      </g>
+      <g transform="translate(601 292)">
+        <rect width="134" height="30" rx="15" fill="#ffffff" fill-opacity=".07" stroke="#ffffff" stroke-opacity=".12"/>
+        <text x="67" y="20" text-anchor="middle" fill="#d9efe1">Core Audio Tap</text>
+      </g>
+    </g>
+
+    <text x="1120" y="326" text-anchor="end" font-family="'SF Mono',ui-monospace,Menlo,monospace" font-size="13" fill="#6f8a7d">github.com/NaMan6122/spotify-stereo</text>
+  </g>
+
+  <!-- accent line -->
+  <path d="M366 168h500" stroke="#1db954" stroke-opacity=".28" stroke-width="1"/>
+</svg>
