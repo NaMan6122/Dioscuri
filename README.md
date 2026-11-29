@@ -61,6 +61,22 @@ sounds out of the stream.
 > Roon cannot play Spotify (it supports Tidal, Qobuz, and local files). This
 > project gives you a Roon-like Spotify zone without Roon.
 
+## 🧭 Prior art
+
+The building blocks are not new, and this project happily stands on them:
+
+- [Snapcast](https://github.com/snapcast/snapcast) — the synchronized multiroom engine
+- [pcmtap](https://github.com/sbetko/pcmtap) — Core Audio process-tap capture
+- [floydnant/snapcast-source](https://github.com/floydnant/snapcast-source) — a macOS system-audio → Snapcast menu bar app with a relay
+- [tsirysndr/snapcaster](https://github.com/tsirysndr/snapcaster) — a Core Audio HAL virtual device → Snapcast/Squeezebox streamer
+- [Consort](https://consortaudio.com/) — commercial per-app audio routing on macOS
+
+What this repo adds is the **packaging and the Spotify-specific path**: capture only
+Spotify (not all system audio), use the official desktop app so it survives
+Spotify's 2026 DRM change, install everything with one command, ship a patched
+macOS Snapclient, and make adding a second/third/fourth Mac a one-liner. It is a
+small, opinionated utility — not a new protocol or a new sync engine.
+
 ## 🎯 Features
 
 - 🔊 **Sample-synced multiroom audio** via [Snapcast](https://github.com/snapcast/snapcast)
