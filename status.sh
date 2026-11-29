@@ -6,8 +6,8 @@ set -u
 
 UID_NUM="$(id -u)"
 LABELS=(
-    "com.spotify-stereo.snapserver"
-    "com.spotify-stereo.snapclient"
+    "com.dioscuri.snapserver"
+    "com.dioscuri.snapclient"
 )
 
 echo "== LaunchAgents =="
@@ -25,8 +25,8 @@ pgrep -fl 'snapserver|snapclient|spotify-tap|pcmtap-helper' || echo "  (none)"
 
 echo
 echo "== Spotify tap permission =="
-if [[ -x "$HOME/.config/spotify-stereo/venv/bin/python" ]]; then
-    "$HOME/.config/spotify-stereo/venv/bin/python" -c \
+if [[ -x "$HOME/.config/dioscuri/venv/bin/python" ]]; then
+    "$HOME/.config/dioscuri/venv/bin/python" -c \
         'import pcmtap; print("  " + pcmtap.permission_status())' 2>/dev/null \
         || echo "  (could not read pcmtap status)"
 else
@@ -56,8 +56,8 @@ fi
 
 echo
 echo "== Recent logs =="
-for f in "$HOME/Library/Logs/spotify-stereo/snapserver.log" \
-         "$HOME/Library/Logs/spotify-stereo/snapclient.log"; do
+for f in "$HOME/Library/Logs/dioscuri/snapserver.log" \
+         "$HOME/Library/Logs/dioscuri/snapclient.log"; do
     if [[ -f "$f" ]]; then
         echo "--- $f ---"
         tail -n 20 "$f"

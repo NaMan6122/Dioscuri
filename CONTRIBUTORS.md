@@ -1,6 +1,6 @@
 # Contributors
 
-Thanks to everyone who helps make Spotify Stereo better.
+Thanks to everyone who helps make Dioscuri better.
 
 ## Maintainers
 

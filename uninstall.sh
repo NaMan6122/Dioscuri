@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Stop and remove the Spotify/Snapcast LaunchAgents.
+# Stop and remove the Dioscuri/Snapcast LaunchAgents.
 #   ./uninstall.sh          keep configs and logs
 #   ./uninstall.sh --purge  also delete configs, caches, and logs
 #
@@ -13,6 +13,8 @@ fi
 
 UID_NUM="$(id -u)"
 LABELS=(
+    "com.dioscuri.snapserver"
+    "com.dioscuri.snapclient"
     "com.spotify-stereo.snapserver"
     "com.spotify-stereo.snapclient"
 )
@@ -27,7 +29,10 @@ pkill -f 'spotify-tap.py' 2>/dev/null || true
 pkill -f 'pcmtap-helper' 2>/dev/null || true
 
 if [[ "$PURGE" -eq 1 ]]; then
-    rm -rf "$HOME/.config/spotify-stereo" \
+    rm -rf "$HOME/.config/dioscuri" \
+           "$HOME/Library/Caches/dioscuri" \
+           "$HOME/Library/Logs/dioscuri" \
+           "$HOME/.config/spotify-stereo" \
            "$HOME/Library/Caches/spotify-stereo" \
            "$HOME/Library/Logs/spotify-stereo"
     echo "Removed configs, caches, and logs."

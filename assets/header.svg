@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
-  <title id="title">Spotify Stereo</title>
-  <desc id="desc">Two MacBooks playing one Spotify queue in sync, powered by Core Audio taps and Snapcast.</desc>
+  <title id="title">Dioscuri</title>
+  <desc id="desc">Dioscuri: all your Macs playing one Spotify queue in sync, powered by Core Audio taps and Snapcast.</desc>
 
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
@@ -40,6 +40,11 @@
     <linearGradient id="greenWord" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#1ed760"/>
       <stop offset="1" stop-color="#7ef0a7"/>
+    </linearGradient>
+    <linearGradient id="diosWord" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".52" stop-color="#d9efe1"/>
+      <stop offset="1" stop-color="#1ed760"/>
     </linearGradient>
     <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
       <circle cx="1" cy="1" r="1" fill="#ffffff" opacity=".05"/>
@@ -128,9 +133,9 @@
 
   <!-- wordmark -->
   <g font-family="'SF Pro Display','Inter','Helvetica Neue',Arial,sans-serif">
-    <text x="366" y="150" font-size="72" font-weight="800" letter-spacing="5" fill="url(#wordmark)">SPOTIFY</text>
-    <text x="366" y="227" font-size="72" font-weight="800" letter-spacing="5" fill="url(#greenWord)">STEREO</text>
-    <text x="369" y="267" font-size="20" font-weight="400" letter-spacing=".4" fill="#a9c3b4">Two Macs. One queue. Perfectly in sync.</text>
+    <text x="366" y="118" font-size="15" font-weight="700" letter-spacing="4.2" fill="#7ef0a7">SPOTIFY MULTIROOM</text>
+    <text x="366" y="205" font-size="92" font-weight="800" letter-spacing="5" fill="url(#diosWord)">DIOSCURI</text>
+    <text x="369" y="252" font-size="20" font-weight="400" letter-spacing=".4" fill="#a9c3b4">All your Macs. One queue. Perfectly in sync.</text>
 
     <!-- pills -->
     <g font-size="13" font-weight="600" letter-spacing=".3">
@@ -148,9 +153,9 @@
       </g>
     </g>
 
-    <text x="1120" y="326" text-anchor="end" font-family="'SF Mono',ui-monospace,Menlo,monospace" font-size="13" fill="#6f8a7d">github.com/NaMan6122/spotify-stereo</text>
+    <text x="1120" y="326" text-anchor="end" font-family="'SF Mono',ui-monospace,Menlo,monospace" font-size="13" fill="#6f8a7d">github.com/NaMan6122/dioscuri</text>
   </g>
 
   <!-- accent line -->
-  <path d="M366 168h500" stroke="#1db954" stroke-opacity=".28" stroke-width="1"/>
+  <path d="M366 224h500" stroke="#1db954" stroke-opacity=".24" stroke-width="1"/>
 </svg>

@@ -1,5 +1,6 @@
 .build/
 .venv-tap/
+dist/dioscuri-client/
 dist/spotify-stereo-client/
 __pycache__/
 *.pyc

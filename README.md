@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/header.svg" alt="Spotify Stereo — two Macs, one queue, perfectly in sync" width="100%" />
+<img src="assets/header.svg" alt="Dioscuri — all your Macs, one queue, perfectly in sync" width="100%" />
 
 <br />
 
@@ -17,9 +17,12 @@
 
 ## ✨ What is this?
 
-Spotify Stereo turns two or more Macs into one synchronized Spotify speaker
+Dioscuri turns two or more Macs into one synchronized Spotify speaker
 system. Put two in the same room, put one in each room, or scale it across the
 house — they all play the same track with a shared clock.
+
+> **Dioscuri** is named after Castor and Pollux, the inseparable twins of Greek
+> myth. Two speakers, one song.
 
 ```
  Spotify desktop app (server Mac, playing on "This Mac")
@@ -52,7 +55,7 @@ That error is **Spotify-side**, not a configuration problem. It affects new
 accounts, some Premium accounts, and accounts that used to work. No librespot
 version can fix it.
 
-Instead of impersonating a Spotify Connect device, Spotify Stereo lets the
+Instead of impersonating a Spotify Connect device, Dioscuri lets the
 **official Spotify desktop app** play normally and taps only Spotify's audio
 using macOS's built-in Core Audio process-tap API. That works with **Free and
 Premium** accounts, needs no virtual audio driver, and keeps notification
@@ -108,8 +111,8 @@ Spotify Premium is **not** required.
 On the server Mac:
 
 ```bash
-git clone https://github.com/NaMan6122/spotify-stereo.git
-cd spotify-stereo
+git clone https://github.com/NaMan6122/dioscuri.git
+cd dioscuri
 ```
 
 ### 2. Set up the server Mac
@@ -131,12 +134,12 @@ System Settings → Privacy & Security → Screen & System Audio Recording
 
 ### 3. Set up the next Mac
 
-Copy `dist/spotify-stereo-client.zip` to the next Mac (AirDrop works), or
+Copy `dist/dioscuri-client.zip` to the next Mac (AirDrop works), or
 clone this repo there, then:
 
 ```bash
-unzip spotify-stereo-client.zip
-cd spotify-stereo-client
+unzip dioscuri-client.zip
+cd dioscuri-client
 chmod +x setup.sh build-snapclient.sh status.sh uninstall.sh
 ./setup.sh client HyveMind.local
 ```
@@ -187,7 +190,7 @@ multiple streams or servers; the current setup is one big group.
 make server              # set up this Mac as the server
 make client              # set up this Mac as a client
 make client SERVER=...   # client pointing at a specific server
-make bundle              # rebuild dist/spotify-stereo-client.zip
+make bundle              # rebuild dist/dioscuri-client.zip
 make status              # health check
 make uninstall           # stop and remove the LaunchAgents
 ```
@@ -239,7 +242,7 @@ on macOS 26/27 as soon as audio starts.
 
 ## 🔧 Tuning
 
-The main knob is `buffer` in `~/.config/spotify-stereo/snapserver.conf`:
+The main knob is `buffer` in `~/.config/dioscuri/snapserver.conf`:
 
 ```ini
 [stream]
@@ -255,7 +258,7 @@ buffer = 400
 Restart the server after editing:
 
 ```bash
-launchctl kickstart -k "gui/$(id -u)/com.spotify-stereo.snapserver"
+launchctl kickstart -k "gui/$(id -u)/com.dioscuri.snapserver"
 ```
 
 For phase alignment, use the per-client **latency** field in the web panel. Add
@@ -283,7 +286,7 @@ Run the health check first:
 - Check the server log for the tap:
 
   ```bash
-  tail -f ~/Library/Logs/spotify-stereo/snapserver.log
+  tail -f ~/Library/Logs/dioscuri/snapserver.log
   ```
 
   You should see:
@@ -302,7 +305,7 @@ Run the health check first:
 - Check the client log:
 
   ```bash
-  tail -f ~/Library/Logs/spotify-stereo/snapclient.log
+  tail -f ~/Library/Logs/dioscuri/snapclient.log
   ```
 
 </details>
@@ -315,7 +318,7 @@ and enable `pcmtap-helper` (it may appear under “System Audio Recording Only�
 Then restart the server:
 
 ```bash
-launchctl kickstart -k "gui/$(id -u)/com.spotify-stereo.snapserver"
+launchctl kickstart -k "gui/$(id -u)/com.dioscuri.snapserver"
 ```
 
 </details>
@@ -438,7 +441,8 @@ Ask if you want to explore it later; don't start there.
 ├── status.sh                 # health check
 ├── uninstall.sh              # stop and remove LaunchAgents
 ├── dist/
-│   └── spotify-stereo-client.zip
+│   └── dioscuri-client.zip
+├── CLIENT-README.txt         # quick start for extra Macs
 ├── CONTRIBUTORS.md
 ├── LICENSE
 └── README.md

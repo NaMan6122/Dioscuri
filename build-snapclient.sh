@@ -5,7 +5,7 @@
 # Homebrew's snapclient 0.35.0 crashes on macOS 26/27 when audio starts
 # (uninitialized lastChunkTick + unchecked AudioQueue calls). This script
 # builds the same version from source with a small fix and installs it under
-# ~/.config/spotify-stereo/bin/snapclient.
+# ~/.config/dioscuri/bin/snapclient.
 #
 set -euo pipefail
 
@@ -14,7 +14,7 @@ VERSION="${SNAPCAST_VERSION:-0.35.0}"
 BUILD_ROOT="$ROOT/.build"
 SRC="$BUILD_ROOT/snapcast-$VERSION"
 BUILD="$BUILD_ROOT/snapcast-build-$VERSION"
-OUT_DIR="$HOME/.config/spotify-stereo/bin"
+OUT_DIR="$HOME/.config/dioscuri/bin"
 OUT="$OUT_DIR/snapclient"
 PATCH="$ROOT/patches/snapclient-coreaudio-fix.patch"
 
